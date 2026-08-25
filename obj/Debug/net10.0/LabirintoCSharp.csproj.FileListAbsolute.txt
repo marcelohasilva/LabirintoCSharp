@@ -1,0 +1,14 @@
+C:\Users\Jonatha\Documents\LabirintoCSharp\bin\Debug\net10.0\LabirintoCSharp.exe
+C:\Users\Jonatha\Documents\LabirintoCSharp\bin\Debug\net10.0\LabirintoCSharp.deps.json
+C:\Users\Jonatha\Documents\LabirintoCSharp\bin\Debug\net10.0\LabirintoCSharp.runtimeconfig.json
+C:\Users\Jonatha\Documents\LabirintoCSharp\bin\Debug\net10.0\LabirintoCSharp.dll
+C:\Users\Jonatha\Documents\LabirintoCSharp\bin\Debug\net10.0\LabirintoCSharp.pdb
+C:\Users\Jonatha\Documents\LabirintoCSharp\obj\Debug\net10.0\LabirintoCSharp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Jonatha\Documents\LabirintoCSharp\obj\Debug\net10.0\LabirintoCSharp.AssemblyInfoInputs.cache
+C:\Users\Jonatha\Documents\LabirintoCSharp\obj\Debug\net10.0\LabirintoCSharp.AssemblyInfo.cs
+C:\Users\Jonatha\Documents\LabirintoCSharp\obj\Debug\net10.0\LabirintoCSharp.csproj.CoreCompileInputs.cache
+C:\Users\Jonatha\Documents\LabirintoCSharp\obj\Debug\net10.0\LabirintoCSharp.dll
+C:\Users\Jonatha\Documents\LabirintoCSharp\obj\Debug\net10.0\refint\LabirintoCSharp.dll
+C:\Users\Jonatha\Documents\LabirintoCSharp\obj\Debug\net10.0\LabirintoCSharp.pdb
+C:\Users\Jonatha\Documents\LabirintoCSharp\obj\Debug\net10.0\LabirintoCSharp.genruntimeconfig.cache
+C:\Users\Jonatha\Documents\LabirintoCSharp\obj\Debug\net10.0\ref\LabirintoCSharp.dll
