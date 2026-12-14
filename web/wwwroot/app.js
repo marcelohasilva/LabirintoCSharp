@@ -31,7 +31,8 @@ const state = {
   solverId: 0,
   sound: false,
   audio: null,
-  toastTimer: null
+  toastTimer: null,
+  facing: "down"
 };
 
 function readProgress() {
@@ -137,6 +138,7 @@ async function startGame(level) {
   stopTimer();
   stopTrapTimer();
   state.level = level;
+  state.facing = "down";
   state.paused = false;
   state.solving = false;
   state.gameOver = false;
@@ -212,10 +214,16 @@ function drawMaze() {
 }
 
 function renderPlayer() {
-  document.querySelectorAll(".maze-cell.player").forEach(cell => cell.classList.remove("player"));
+  document.querySelectorAll(".maze-cell.player").forEach(cell => {
+    cell.classList.remove("player", "facing-up", "facing-down", "facing-left", "facing-right");
+    cell.querySelector(".adventurer")?.remove();
+  });
   if (!state.position) return;
   const cell = document.querySelector(`.maze-cell[data-row="${state.position.row}"][data-column="${state.position.column}"]`);
-  if (cell) cell.classList.add("player");
+  if (cell) {
+    cell.classList.add("player", `facing-${state.facing}`);
+    cell.innerHTML += `<span class="adventurer" aria-hidden="true"><svg viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg"><ellipse cx="24" cy="51" rx="14" ry="4" fill="#08090d" opacity=".55"/><path d="M12 26 7 48l9-2 8 5 8-5 9 2-5-22-12-7z" fill="#7b3929" stroke="#d49a63" stroke-width="2"/><path d="m15 28 9-7 9 7-2 13-7 5-8-5z" fill="#c78b51" stroke="#f0c78a" stroke-width="2"/><path d="m14 29-5 8 7 5m18-13 5 8-7 5" fill="none" stroke="#e7b777" stroke-width="4" stroke-linecap="round"/><path d="M16 17a8 8 0 0 1 16 0v7H16z" fill="#e5bd82" stroke="#fff0c4" stroke-width="2"/><path d="m12 18 12-8 12 8z" fill="#564132" stroke="#c28a56" stroke-width="2"/><path d="M19 19h2" stroke="#38271f" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+  }
 }
 
 function move(direction) {
@@ -224,6 +232,7 @@ function move(direction) {
     up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1]
   }[direction];
   if (!delta) return;
+  state.facing = direction;
   const row = state.position.row + delta[0];
   const column = state.position.column + delta[1];
   if (row < 0 || row >= state.maze.size || column < 0 || column >= state.maze.size) return;
@@ -231,12 +240,24 @@ function move(direction) {
     playTone(115, 0.045);
     return;
   }
+  const previousCell = document.querySelector(`.maze-cell[data-row="${state.position.row}"][data-column="${state.position.column}"]`);
+  const previousRect = previousCell?.getBoundingClientRect();
   const oldCell = document.querySelector(`.maze-cell[data-row="${state.position.row}"][data-column="${state.position.column}"]`);
   if (oldCell && !oldCell.classList.contains("start")) oldCell.classList.add("visited");
   state.position = { row, column };
   state.moves++;
   document.querySelector("#moves").textContent = String(state.moves).padStart(3, "0");
   renderPlayer();
+  const sprite = document.querySelector(".maze-cell.player .adventurer");
+  const nextRect = sprite?.getBoundingClientRect();
+  if (previousRect && nextRect && sprite?.animate) {
+    const offsetX = previousRect.left + previousRect.width / 2 - (nextRect.left + nextRect.width / 2);
+    const offsetY = previousRect.top + previousRect.height / 2 - (nextRect.top + nextRect.height / 2);
+    sprite.animate(
+      [{ translate: `${offsetX}px ${offsetY}px` }, { translate: "0 0" }],
+      { duration: 145, easing: "cubic-bezier(.2,.75,.25,1)" }
+    );
+  }
   updateTrapVisuals();
   activateTrapsAtPlayer();
   if (state.gameOver) return;
@@ -407,6 +428,7 @@ function restartGame() {
   if (dialog.open) dialog.close();
   document.querySelector(".dialog-close").classList.remove("hidden");
   state.solverId++;
+  state.facing = "down";
   state.solving = false;
   state.paused = false;
   state.gameOver = false;
