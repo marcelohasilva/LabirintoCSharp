@@ -1,0 +1,159 @@
+openapi: 3.1.0
+info:
+  title: Labirinto API
+  version: 1.0.0
+  description: Geração aleatória de labirintos com armadilhas e resolução recursiva com backtracking.
+servers:
+  - url: http://localhost:5080
+paths:
+  /api/mazes:
+    post:
+      operationId: generateMaze
+      summary: Gera um novo labirinto aleatório
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [difficulty, stage]
+              properties:
+                difficulty:
+                  type: string
+                  enum: [easy, medium, hard, extreme]
+                stage:
+                  type: integer
+                  minimum: 1
+                  maximum: 3
+            example:
+              difficulty: medium
+              stage: 1
+      responses:
+        "200":
+          description: Labirinto conectado, com armadilhas fora de uma rota segura entre entrada e saída.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Maze"
+        "400":
+          description: Dificuldade ou fase inválida.
+  /api/mazes/solve:
+    post:
+      operationId: solveMaze
+      summary: Encontra uma rota usando recursividade e backtracking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rows, start, exit]
+              properties:
+                rows:
+                  type: array
+                  minItems: 5
+                  maxItems: 51
+                  items:
+                    type: string
+                    minLength: 5
+                    maxLength: 51
+                    description: "Linha quadrada contendo apenas # e ."
+                start:
+                  $ref: "#/components/schemas/Position"
+                exit:
+                  $ref: "#/components/schemas/Position"
+                traps:
+                  type: array
+                  description: Células de armadilha e posições de patrulha móvel que a busca deve evitar.
+                  items:
+                    $ref: "#/components/schemas/Position"
+            example:
+              rows: ["#####", "#...#", "###.#", "#...#", "#####"]
+              start: { row: 1, column: 1 }
+              exit: { row: 3, column: 3 }
+      responses:
+        "200":
+          description: Resultado da busca. Path está vazio se nenhuma rota existir.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Solution"
+        "400":
+          description: Matriz ou posições inválidas.
+components:
+  schemas:
+    Position:
+      type: object
+      required: [row, column]
+      properties:
+        row:
+          type: integer
+          minimum: 0
+        column:
+          type: integer
+          minimum: 0
+    Maze:
+      type: object
+      required: [difficulty, stage, size, rows, start, exit, traps]
+      properties:
+        difficulty:
+          type: string
+          enum: [easy, medium, hard, extreme]
+        stage:
+          type: integer
+        size:
+          type: integer
+          minimum: 15
+          maximum: 51
+        rows:
+          type: array
+          minItems: 15
+          maxItems: 51
+          items:
+            type: string
+            minLength: 15
+            maxLength: 51
+            description: "# representa parede e . representa caminho; entrada e saída são informadas separadamente."
+        start:
+          $ref: "#/components/schemas/Position"
+        exit:
+          $ref: "#/components/schemas/Position"
+        traps:
+          type: array
+          items:
+            $ref: "#/components/schemas/MazeTrap"
+    MazeTrap:
+      type: object
+      required: [type, position, patrolPath, periodMilliseconds, activeMilliseconds, offsetMilliseconds]
+      properties:
+        type:
+          type: string
+          enum: [spikes, fire, pressure, mobile]
+        position:
+          $ref: "#/components/schemas/Position"
+        patrolPath:
+          type: array
+          items:
+            $ref: "#/components/schemas/Position"
+        periodMilliseconds:
+          type: integer
+          minimum: 0
+        activeMilliseconds:
+          type: integer
+          minimum: 0
+        offsetMilliseconds:
+          type: integer
+          minimum: 0
+    Solution:
+      type: object
+      required: [solved, exploredCells, path]
+      properties:
+        solved:
+          type: boolean
+        exploredCells:
+          type: integer
+          minimum: 0
+        path:
+          type: array
+          items:
+            $ref: "#/components/schemas/Position"

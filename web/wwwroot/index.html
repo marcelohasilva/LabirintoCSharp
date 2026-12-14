@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a13">
+  <meta name="description" content="Explore. Encontre. Escape. Um desafio de labirinto gerado aleatoriamente.">
+  <title>LABIRINTO — Explore. Encontre. Escape.</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-action="home" aria-label="LABIRINTO início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>LABIRINTO<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-meta"><span class="status-pulse"></span> UM JOGO DE EXPLORAÇÃO</div>
+      <button class="icon-button" data-action="settings" aria-label="Configurações" title="Configurações">
+        <span aria-hidden="true">⚙</span>
+      </button>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen home-screen">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> UM CAMINHO. MIL POSSIBILIDADES.</div>
+          <h1>LABIRINTO<span class="hero-period">.</span></h1>
+          <p class="tagline">Explore. Encontre. Escape.</p>
+          <p class="hero-description">Cada caminho é novo. Cada escolha é sua.<br>Encontre a saída — se conseguir.</p>
+          <div class="home-actions">
+            <button class="button button-primary button-large" data-action="play">JOGAR <span aria-hidden="true">↗</span></button>
+            <button class="button button-quiet" data-action="levels">SELECIONAR FASE <span aria-hidden="true">→</span></button>
+            <button class="button button-quiet" data-action="howto">COMO JOGAR <span aria-hidden="true">?</span></button>
+            <button class="button button-quiet" data-action="history">HISTÓRICO <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="home-stats">
+            <div><span class="stat-label">MELHOR TEMPO</span><strong id="homeBestTime">—</strong></div>
+            <div><span class="stat-label">FASES CONCLUÍDAS</span><strong id="homeCompleted">0 <small>/ 12</small></strong></div>
+            <div><span class="stat-label">PARTIDAS</span><strong id="homeGames">0</strong></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-label art-label-top">01 — FIND YOUR WAY</div>
+          <div class="mini-maze">
+            <span>▣</span><span></span><span></span><span>◆</span><span></span><span></span>
+            <span></span><span>▰</span><span></span><span>▰</span><span></span><span></span>
+            <span></span><span>▰</span><span></span><span></span><span>▰</span><span></span>
+            <span></span><span></span><span>▰</span><span>▰</span><span></span><span></span>
+            <span></span><span>▰</span><span></span><span></span><span></span><span>▰</span>
+            <span></span><span>▰</span><span>▰</span><span></span><span></span><span>▰</span>
+          </div>
+          <div class="art-label art-label-bottom">EST. 2025&nbsp;&nbsp; · &nbsp;&nbsp;MADE FOR THE CURIOUS</div>
+          <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+        </div>
+        <div class="home-footer"><span>PROCEDURAL WORLDS. ONE WAY OUT.</span><span>RECORDE <b id="homeBestScore">000000</b></span></div>
+      </section>
+
+      <section id="levelsScreen" class="screen levels-screen hidden">
+        <div class="section-heading">
+          <button class="back-link" data-action="home">← MENU</button>
+          <div class="eyebrow"><span class="eyebrow-line"></span> SEU PRÓXIMO DESAFIO</div>
+          <h2>Escolha uma <span>fase.</span></h2>
+          <p>Conclua cada labirinto para desbloquear o próximo.</p>
+        </div>
+        <div id="levelsGrid" class="levels-grid"></div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen hidden">
+        <div class="game-heading">
+          <button class="back-link" data-action="home">← MENU</button>
+          <div class="game-title"><span id="gameDifficulty" class="difficulty-pill">MÉDIO</span><h2>FASE <span id="gameLevel">01</span></h2></div>
+          <button class="button button-outline" data-action="pause" id="pauseButton">Ⅱ PAUSAR</button>
+        </div>
+        <div class="game-layout">
+          <aside class="game-sidebar">
+            <div class="metric-card lives-card"><span class="metric-icon">♥</span><span class="stat-label">VIDAS</span><strong id="lives" aria-live="polite">♥ ♥ ♥</strong></div>
+            <div class="metric-card"><span class="metric-icon">◷</span><span class="stat-label">TEMPO</span><strong id="timer">00:00</strong></div>
+            <div class="metric-card"><span class="metric-icon">⌁</span><span class="stat-label">MOVIMENTOS</span><strong id="moves">000</strong></div>
+            <div class="legend-card">
+              <span class="stat-label">OBJETIVO</span>
+              <p><i class="legend-dot legend-start"></i> Ponto de partida</p>
+              <p><i class="legend-dot legend-exit"></i> Encontre a saída</p>
+              <p><i class="legend-dot legend-path"></i> Seu caminho</p>
+              <p><i class="legend-dot legend-spikes"></i> Espinhos: −1 vida</p>
+              <p><i class="legend-dot legend-fire"></i> Fogo cíclico</p>
+              <p><i class="legend-dot legend-pressure"></i> Placa de pressão</p>
+              <p><i class="legend-dot legend-mobile"></i> Armadilha móvel</p>
+            </div>
+            <button class="button button-primary sidebar-button" data-action="solve" id="solveButton">✳ RESOLVER</button>
+            <button class="button button-outline sidebar-button" data-action="restart">↺ REINICIAR</button>
+            <button class="button button-outline sidebar-button" data-action="new-maze">↻ NOVO LABIRINTO</button>
+          </aside>
+          <div class="board-column">
+            <div class="board-frame">
+              <div id="mazeBoard" class="maze-board" role="img" aria-label="Labirinto. Use as setas ou W A S D para se mover."></div>
+              <div id="boardOverlay" class="board-overlay hidden">
+                <span class="overlay-symbol" id="overlaySymbol">Ⅱ</span>
+                <strong id="overlayTitle">JOGO PAUSADO</strong>
+                <button class="button button-primary" data-action="resume" id="overlayButton">CONTINUAR</button>
+              </div>
+            </div>
+            <div class="board-hint"><span class="hint-key">W</span><span class="hint-key">A</span><span class="hint-key">S</span><span class="hint-key">D</span><span>OU TECLAS DE SETA</span><span id="solverStatus" class="solver-status" aria-live="polite"></span></div>
+          </div>
+          <aside class="mobile-controls" aria-label="Controles de movimento">
+            <button data-move="up" aria-label="Mover para cima">↑</button>
+            <div><button data-move="left" aria-label="Mover para esquerda">←</button><button data-move="down" aria-label="Mover para baixo">↓</button><button data-move="right" aria-label="Mover para direita">→</button></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <dialog id="infoDialog" class="dialog">
+    <button class="dialog-close" data-action="close-dialog" aria-label="Fechar">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+</body>
+</html>

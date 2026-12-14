@@ -1,0 +1,13 @@
+# Arquivos gerados pelo .NET
+**/bin/
+**/obj/
+
+# Arquivos do Visual Studio
+.vs/
+*.user
+*.suo
+
+# Arquivos de ambiente
+.env
+.env.*
+!.env.example

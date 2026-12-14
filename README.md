@@ -2,6 +2,29 @@
 
 Projeto desenvolvido em **C#** utilizando o **.NET 10**, com o objetivo de demonstrar na prática os conceitos de **recursividade** e **backtracking** através da geração e resolução de labirintos.
 
+## 🌐 Versão Web
+
+O projeto original de console foi preservado. A nova versão web fica em `web/` e inclui uma interface responsiva, API ASP.NET Core, quatro dificuldades com três fases cada, vidas e armadilhas progressivas. O contrato da API está em [`web/openapi.yaml`](web/openapi.yaml).
+
+### Executar o jogo web
+
+Com o **.NET 10 SDK** instalado, na raiz do repositório execute:
+
+```bash
+dotnet run --project web/Labirinto.Web.csproj -- --urls http://localhost:5080
+```
+
+Abra [http://localhost:5080](http://localhost:5080) no navegador. A API e o frontend são servidos pelo mesmo processo; o progresso é salvo no `localStorage` do navegador.
+
+### API
+
+* `POST /api/mazes` — gera um labirinto para a dificuldade (`easy`, `medium`, `hard`, `extreme`) e fase (`1` a `3`) informadas.
+* `POST /api/mazes/solve` — resolve a matriz enviada por busca recursiva e backtracking, evitando as posições de armadilhas informadas.
+
+Na versão web, o jogador começa com três vidas. Espinhos e fogo ativo causam dano; placas de pressão acendem temporariamente as armadilhas de fogo, e armadilhas móveis aparecem nas dificuldades mais altas. Cada labirinto mantém uma rota segura até a saída, que também pode ser revelada pelo resolvedor automático.
+
+Para executar o console original, continue usando `dotnet run` na raiz.
+
 ---
 
 ## 📌 Sobre o projeto
